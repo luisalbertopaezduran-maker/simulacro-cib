@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación a reunión</title>
+<meta name="claude:search" content="Simulacro de concientización en ciberseguridad. La página imita una invitación genérica a una videollamada (NO una marca real) que llega por WhatsApp. Al 'unirse' pide permiso de cámara usando el aviso nativo del navegador; si el usuario acepta, congela un único fotograma que se muestra SOLO en su pantalla, nunca se guarda ni se envía, y revela de inmediato que fue un ejercicio con tres lecciones de seguridad. Si rechaza, lo felicita. Herramienta didáctica, sin captura encubierta ni suplantación de marca.">
+<style>
+  :root{
+    --bg:#0b1020; --card:#141b2e; --txt:#eef1f8; --muted:#9aa3b8;
+    --azul:#3b6fd6; --azul2:#2b55a8; --ok:#16a34a; --okbg:#0c2417;
+    --rojo:#e11d2a; --warn:#f59e0b; --borde:#263052;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{background:var(--bg);color:var(--txt);line-height:1.5;overflow-x:hidden}
+  .wrap{max-width:520px;margin:0 auto;padding:18px}
+
+  /* marca SIMULACRO (sutil, siempre visible) */
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .wm span{color:rgba(255,255,255,.045);font-size:42px;font-weight:900;transform:rotate(-30deg);letter-spacing:6px;white-space:nowrap}
+
+  /* ===== FASE 1: INVITACIÓN ===== */
+  #fase-join{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .org{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .org .ic{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,#5b7fe0,#8a6fe0);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .org .nm{font-weight:700;font-size:15px}
+  .org .nm small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .card{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:24px;text-align:center}
+  .card h1{font-size:21px;margin-bottom:6px}
+  .card .meta{color:var(--muted);font-size:13.5px;margin-bottom:4px}
+  .preview{margin:20px 0;background:#0c1222;border:1px dashed var(--borde);border-radius:12px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted)}
+  .preview .cam{font-size:40px;opacity:.8}
+  .btn{display:block;width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;transition:.15s;text-align:center}
+  .btn-azul{background:linear-gradient(180deg,var(--azul),var(--azul2));color:#fff;box-shadow:0 6px 20px rgba(59,111,214,.4)}
+  .btn-azul:active{transform:scale(.98)}
+  .hint{color:var(--muted);font-size:12px;margin-top:14px}
+  .url-fake{background:#0c1222;border:1px solid var(--borde);border-radius:8px;padding:8px 12px;font-family:'Courier New',monospace;font-size:12px;color:#8fb0ff;margin-top:16px;word-break:break-all;text-align:left}
+
+  /* video en vivo breve */
+  #live{display:none;position:fixed;inset:0;z-index:40;background:#000;flex-direction:column;align-items:center;justify-content:center}
+  #live video{width:100%;max-width:520px;transform:scaleX(-1)}
+  #live .lbl{position:absolute;top:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.85}
+
+  /* ===== FASE 2: REVELACIÓN ===== */
+  #fase-real{display:none;min-height:100vh;padding:28px 0}
+  .relax{text-align:center;margin-bottom:12px}
+  .relax .em{font-size:58px;display:block;margin-bottom:6px}
+  h2.ok{color:var(--ok);font-size:26px;font-weight:900;text-align:center}
+  .sub{text-align:center;color:var(--muted);font-size:15px;margin:8px 0 20px}
+  .shot-wrap{text-align:center;margin:18px 0}
+  #shot{max-width:220px;width:70%;border-radius:12px;border:2px solid var(--warn);transform:scaleX(-1)}
+  .shot-cap{color:var(--warn);font-size:13px;margin-top:8px;font-weight:600}
+  .lessons{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:18px;margin:18px 0}
+  .lessons h3{font-size:15px;margin-bottom:12px;color:#8fb0ff}
+  .lesson{display:flex;gap:12px;margin:12px 0;align-items:flex-start}
+  .lesson .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .lesson .t{font-size:14px}
+  .lesson .t b{color:var(--txt)}
+  .privac{background:var(--okbg);border:1px solid var(--ok);color:#9ff0c0;border-radius:10px;padding:12px 14px;font-size:13px;margin-top:8px}
+  .denied-note{background:#2a2000;border:1px solid var(--warn);color:#ffd98a;border-radius:10px;padding:12px 14px;font-size:13.5px;margin:14px 0}
+  .foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wm"><span>SIMULACRO · SIMULACRO · SIMULACRO</span></div>
+
+<!-- ===================== FASE 1 ===================== -->
+<section id="fase-join">
+  <div class="wrap">
+    <div class="org">
+      <div class="ic">🎥</div>
+      <div class="nm">Reunión en línea<small>Invitación recibida por mensaje</small></div>
+    </div>
+
+    <div class="card">
+      <h1>Te invitaron a una videollamada</h1>
+      <div class="meta">Hoy · empieza ahora</div>
+      <div class="meta">Organizador: Coordinación</div>
+
+      <div class="preview">
+        <div class="cam">📷</div>
+        <div>Vista previa de cámara</div>
+      </div>
+
+      <button class="btn btn-azul" id="btnJoin">Unirse con video</button>
+      <div class="hint">Al unirte, se activará tu cámara para la reunión.</div>
+
+      <div class="url-fake" id="urlFake">reunion-video-corp.online/join?id=8842-aX9k</div>
+    </div>
+
+    <div class="hint" style="text-align:center;margin-top:18px">Fíjate bien en esa dirección 👆</div>
+  </div>
+</section>
+
+<!-- vista "en vivo" breve antes de revelar -->
+<div id="live">
+  <div class="lbl">Conectando a la reunión…</div>
+  <video id="vid" autoplay playsinline muted></video>
+</div>
+
+<!-- ===================== FASE 2 ===================== -->
+<section id="fase-real">
+  <div class="wrap">
+    <div class="relax">
+      <span class="em">🛑</span>
+      <h2 class="ok">Esto era un SIMULACRO</h2>
+    </div>
+    <p class="sub">No había ninguna reunión. Era un ejercicio de la capacitación de seguridad.</p>
+
+    <!-- bloque si ACEPTÓ la cámara -->
+    <div id="caso-acepto" style="display:none">
+      <div class="shot-wrap">
+        <img id="shot" alt="fotograma de tu cámara">
+        <div class="shot-cap">👆 Un atacante real ya tendría esta imagen de ti.</div>
+      </div>
+      <div class="privac">
+        🔒 Tranquilo: esta foto <b>se quedó solo en tu teléfono</b>, no se guardó
+        ni se envió a ningún lado. La cámara ya se apagó.
+      </div>
+    </div>
+
+    <!-- bloque si RECHAZÓ la cámara -->
+    <div id="caso-nego" class="denied-note" style="display:none">
+      👏 ¡Bien hecho! Dijiste <b>que no</b> al permiso de cámara.
+      Esa desconfianza es exactamente la defensa que buscamos.
+    </div>
+
+    <div class="lessons">
+      <h3>Lo que acaba de pasar — y cómo no caer</h3>
+      <div class="lesson"><div class="n">1</div><div class="t"><b>El link no era de nadie conocido.</b> Llegó por mensaje y parecía una reunión. Mira la dirección: <i>reunion-video-corp.online</i> no es el dominio de tu organización.</div></div>
+      <div class="lesson"><div class="n">2</div><div class="t"><b>Te pidió un permiso fuerte</b> (la cámara). Una invitación legítima no te apura a dar acceso desde un enlace suelto.</div></div>
+      <div class="lesson"><div class="n">3</div><div class="t"><b>Ante la duda, no toques.</b> Entra a tu herramienta oficial de reuniones directamente, o confirma por otro canal con quien supuestamente te invitó.</div></div>
+    </div>
+
+    <div class="foot">
+      Ejercicio de concientización · No se capturó, guardó ni transmitió ninguna imagen ·
+      El permiso de cámara lo pidió tu propio navegador.
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnJoin');
+  var live = document.getElementById('live');
+  var vid  = document.getElementById('vid');
+  var faseJoin = document.getElementById('fase-join');
+  var faseReal = document.getElementById('fase-real');
+  var casoAcepto = document.getElementById('caso-acepto');
+  var casoNego = document.getElementById('caso-nego');
+  var shot = document.getElementById('shot');
+  var stream = null;
+
+  function revelar(acepto){
+    // apaga la cámara SIEMPRE
+    if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    live.style.display = 'none';
+    faseJoin.style.display = 'none';
+    faseReal.style.display = 'block';
+    if(acepto){ casoAcepto.style.display = 'block'; }
+    else { casoNego.style.display = 'block'; }
+    window.scrollTo(0,0);
+  }
+
+  btn.addEventListener('click', function(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      // sin API de cámara (o contexto no seguro): revela igual, caso "no se pudo"
+      revelar(false);
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+      .then(function(s){
+        stream = s;
+        vid.srcObject = s;
+        live.style.display = 'flex';
+        // deja ver ~1.6s, congela UN fotograma local y revela
+        setTimeout(function(){
+          try{
+            var c = document.createElement('canvas');
+            c.width = vid.videoWidth || 320;
+            c.height = vid.videoHeight || 240;
+            c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+            shot.src = c.toDataURL('image/png'); // queda solo en memoria del navegador
+          }catch(e){ /* si falla el dibujo, seguimos igual */ }
+          revelar(true);
+        }, 1600);
+      })
+      .catch(function(){
+        // el usuario rechazó el permiso
+        revelar(false);
+      });
+  });
+})();
+</script>
+</body>
+</html>
