@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de chat (demo CSIRT)</title>
+<style>
+  :root{--verde:#005c4b;--verdeIn:#202c33;--panel:#111b21;--barra:#008069;--txt:#e9edef;--muted:#8696a0;--borde:#2a3942}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{background:#0b1418;color:var(--txt);padding:16px;line-height:1.4}
+  .shell{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:22px}
+  @media(max-width:860px){.shell{grid-template-columns:1fr}}
+  h1{font-size:20px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .aviso{background:#3a2d00;border:1px solid #6b5200;color:#ffd24a;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px}
+
+  /* ---- Panel de controles ---- */
+  .ctrl{background:#16232b;border:1px solid var(--borde);border-radius:12px;padding:16px;height:fit-content}
+  .ctrl h2{font-size:14px;margin-bottom:12px;color:#8fd3c4}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;background:#0e181d;border:1px solid var(--borde);color:var(--txt);border-radius:8px;padding:9px 10px;font-size:14px}
+  textarea{resize:vertical;min-height:52px}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1}
+  .seg{display:flex;gap:6px;margin-top:4px}
+  .seg button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--borde);background:#0e181d;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600}
+  .seg button.on{background:var(--barra);color:#fff;border-color:var(--barra)}
+  .add{width:100%;margin-top:14px;padding:12px;border:none;border-radius:8px;background:#00a884;color:#042b22;font-weight:800;font-size:14px;cursor:pointer}
+  .mini{display:flex;gap:8px;margin-top:10px}
+  .mini button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--borde);background:#0e181d;color:var(--txt);cursor:pointer;font-size:12px}
+
+  /* ---- Teléfono / vista WhatsApp ---- */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center}
+  .phone{width:340px;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid #000;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative}
+  .wm{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .wm span{color:rgba(255,255,255,.10);font-size:34px;font-weight:900;transform:rotate(-30deg);letter-spacing:4px;white-space:nowrap}
+  .topbar{background:var(--barra);display:flex;align-items:center;gap:10px;padding:10px 12px}
+  .back{color:#fff;font-size:20px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#56707c;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px}
+  .peer{flex:1;min-width:0}
+  .peer .nm{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .peer .st{font-size:11.5px;color:#cfe9e2}
+  .icons{color:#fff;opacity:.85;font-size:17px;display:flex;gap:14px}
+  .chat{background:#0b141a;background-image:radial-gradient(#13232c 1px,transparent 0);background-size:22px 22px;padding:14px 10px;min-height:420px;max-height:560px;overflow-y:auto}
+  .day{text-align:center;margin:6px 0 12px}
+  .day span{background:#1d282f;color:#8696a0;font-size:11px;padding:4px 10px;border-radius:7px}
+  .b{max-width:78%;padding:6px 9px 4px;border-radius:9px;margin:4px 0;font-size:14px;position:relative;clear:both;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.25)}
+  .b .meta{font-size:10.5px;color:var(--muted);float:right;margin:4px 0 0 10px}
+  .b .tick{color:#53bdeb;font-weight:700}
+  .in{background:var(--verdeIn);float:left;border-top-left-radius:2px}
+  .out{background:var(--verde);float:right;border-top-right-radius:2px}
+  .barInput{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#111b21}
+  .barInput .fake{flex:1;background:#2a3942;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:13px}
+  .barInput .mic{width:40px;height:40px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;color:#042b22}
+  .export{margin-top:14px;display:flex;gap:10px}
+  .export button{padding:10px 16px;border-radius:8px;border:1px solid var(--borde);background:#1f2c33;color:var(--txt);cursor:pointer;font-size:13px}
+  .note{color:var(--muted);font-size:12px;margin-top:10px;text-align:center;max-width:340px}
+</style>
+</head>
+<body>
+  <div class="aviso">⚠️ <b>Herramienta de concientización.</b> Cada imagen lleva una marca de agua "SIMULACRO" que no se puede quitar. Fabricar o difundir conversaciones falsas como si fueran reales puede constituir un delito. Úsese solo para la demostración didáctica.</div>
+
+  <div class="shell">
+    <!-- CONTROLES -->
+    <div class="ctrl">
+      <h2>⚙️ Configurar el chat</h2>
+      <label>Nombre del contacto (arriba)</label>
+      <input id="peerName" value="Banco Seguro S.A." oninput="render()">
+      <label>Estado</label>
+      <input id="peerStatus" value="en línea" oninput="render()">
+      <label>Hora que se muestra en los mensajes</label>
+      <input id="time" value="10:32" oninput="render()">
+
+      <hr style="border:none;border-top:1px solid var(--borde);margin:16px 0">
+      <h2>➕ Agregar mensaje</h2>
+      <label>¿Quién lo envía?</label>
+      <div class="seg">
+        <button id="segIn" class="on" onclick="setLado('in')">Contacto (izq.)</button>
+        <button id="segOut" onclick="setLado('out')">Yo (der.)</button>
+      </div>
+      <label>Texto del mensaje</label>
+      <textarea id="msg" placeholder="Escribe el mensaje...">Su cuenta será bloqueada. Confirme sus datos aquí: http://banco-seguro.co/verificar</textarea>
+      <div class="row">
+        <div>
+          <label>Hora</label>
+          <input id="mtime" value="10:32">
+        </div>
+        <div>
+          <label>Palomitas (si eres "Yo")</label>
+          <select id="tick">
+            <option value="">(ninguna)</option>
+            <option value="✓">✓ enviado</option>
+            <option value="✓✓">✓✓ entregado</option>
+            <option value="✓✓azul" selected>✓✓ leído (azul)</option>
+          </select>
+        </div>
+      </div>
+      <button class="add" onclick="agregar()">Agregar mensaje al chat</button>
+      <div class="mini">
+        <button onclick="demo()">Cargar ejemplo</button>
+        <button onclick="borrar()">Borrar todo</button>
+        <button onclick="quitarUltimo()">Quitar último</button>
+      </div>
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="wm"><span>SIMULACRO · DEMO CSIRT · SIMULACRO</span></div>
+        <div class="topbar">
+          <span class="back">‹</span>
+          <div class="avatar" id="ava">B</div>
+          <div class="peer"><div class="nm" id="nmTop">Banco Seguro S.A.</div><div class="st" id="stTop">en línea</div></div>
+          <div class="icons">📹 📞</div>
+        </div>
+        <div class="chat" id="chat">
+          <div class="day"><span>HOY</span></div>
+        </div>
+        <div class="barInput"><div class="fake">Mensaje</div><div class="mic">🎙️</div></div>
+      </div>
+      <div class="export">
+        <button onclick="capturar()">📸 Cómo capturar</button>
+        <button onclick="imprimir()">🖨️ Guardar como imagen/PDF</button>
+      </div>
+      <p class="note">Para la demo: muestra lo real que se ve, luego señala la marca de agua y explica que sin ella <b>nadie notaría que es falso</b>. Por eso una captura NUNCA es prueba suficiente.</p>
+    </div>
+  </div>
+
+<script>
+var lado='in';
+var mensajes=[];
+
+function setLado(l){
+  lado=l;
+  document.getElementById('segIn').classList.toggle('on', l==='in');
+  document.getElementById('segOut').classList.toggle('on', l==='out');
+}
+function agregar(){
+  var txt=document.getElementById('msg').value.trim();
+  if(!txt) return;
+  mensajes.push({
+    lado:lado,
+    txt:txt,
+    time:document.getElementById('mtime').value || document.getElementById('time').value,
+    tick:document.getElementById('tick').value
+  });
+  document.getElementById('msg').value='';
+  render();
+  document.getElementById('chat').scrollTop=999999;
+}
+function quitarUltimo(){ mensajes.pop(); render(); }
+function borrar(){ mensajes=[]; render(); }
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function linkify(s){ return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<span style="color:#53bdeb;text-decoration:underline">$1</span>'); }
+
+function render(){
+  var nm=document.getElementById('peerName').value||'Contacto';
+  document.getElementById('nmTop').textContent=nm;
+  document.getElementById('stTop').textContent=document.getElementById('peerStatus').value;
+  document.getElementById('ava').textContent=(nm.trim()[0]||'?').toUpperCase();
+
+  var chat=document.getElementById('chat');
+  var html='<div class="day"><span>HOY</span></div>';
+  mensajes.forEach(function(m){
+    var tick='';
+    if(m.lado==='out' && m.tick){
+      if(m.tick==='✓✓azul') tick='<span class="tick">✓✓</span>';
+      else tick='<span style="color:#8696a0">'+m.tick+'</span>';
+    }
+    html+='<div class="b '+(m.lado==='in'?'in':'out')+'">'+linkify(m.txt)+
+          '<span class="meta">'+esc(m.time||'')+' '+tick+'</span></div>';
+  });
+  chat.innerHTML=html;
+}
+
+function demo(){
+  document.getElementById('peerName').value='Banco Seguro S.A.';
+  document.getElementById('peerStatus').value='en línea';
+  mensajes=[
+    {lado:'in',txt:'Estimado cliente, detectamos un acceso sospechoso a su cuenta.',time:'10:30',tick:''},
+    {lado:'in',txt:'Por seguridad su cuenta será BLOQUEADA en 15 minutos.',time:'10:31',tick:''},
+    {lado:'in',txt:'Confirme su identidad aquí para evitarlo: http://banco-seguro.co/verificar',time:'10:31',tick:''},
+    {lado:'out',txt:'¿Es seguro? me da desconfianza',time:'10:32',tick:'✓✓azul'},
+    {lado:'in',txt:'Sí, es el canal oficial. Tiene 10 minutos. No comparta este mensaje.',time:'10:32',tick:''}
+  ];
+  render();
+}
+function capturar(){
+  alert('Para capturar la pantalla del "teléfono":\n\n• Linux: Shift+PrtSc y selecciona el área del teléfono.\n• O usa la herramienta Captura de Kali (flameshot/spectacle).\n\nRecuerda: la marca de agua SIMULACRO sale en la imagen a propósito.');
+}
+function imprimir(){ window.print(); }
+
+demo();
+</script>
+</body>
+</html>

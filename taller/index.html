@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller online de ciberseguridad — Sector ANDESCO</title>
+<style>
+  :root{--navy:#0b2447;--navy2:#133a6b;--azul:#2f6fed;--ice:#cadcfc;--verde:#16a34a;--rojo:#dc2626;--amar:#f59e0b;--bg:#0a1322;--card:#13203a;--txt:#eaf0fb;--muted:#9fb2d0;--line:#24395f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:22px}
+  header{background:linear-gradient(120deg,var(--navy),var(--navy2));border-radius:16px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden}
+  header:before{content:"";position:absolute;right:-50px;top:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(47,111,237,.35),transparent 70%)}
+  .kick{color:var(--ice);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  h1{font-size:28px;margin:6px 0 6px}
+  header p{color:var(--ice);font-size:15px;max-width:620px}
+  h2{font-size:20px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+  .n{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:0 0 auto}
+  .video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cap{color:var(--muted);font-size:13px;margin-top:8px}
+  .labs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.labs{grid-template-columns:1fr}}
+  .lab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+  .lab .tag{font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:5px;align-self:flex-start;margin-bottom:10px}
+  .t-r{background:#3a1114;color:#ff8a8a}.t-a{background:#3a2d00;color:#ffd24a}
+  .lab h3{font-size:17px;margin-bottom:6px}
+  .lab p{color:var(--muted);font-size:14px;flex:1}
+  .btn{margin-top:14px;display:inline-block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+  .btn:active{transform:scale(.98)}
+  ol.steps{margin:6px 0 0 20px}
+  ol.steps li{margin:7px 0;font-size:14.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:6px}
+  code{background:#0a1322;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;color:#7ee0b8}
+  .mono{display:block;background:#0a1322;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:'Courier New',monospace;font-size:13px;color:#7ee0b8;margin:6px 0;overflow-x:auto}
+  .aviso{background:#10233a;border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px;color:var(--ice);margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin:30px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">Evento online · Capacitación sector ANDESCO</div>
+    <h1>Taller práctico de ciberseguridad</h1>
+    <p>Bienvenido. En los próximos 45 minutos vas a <b>ver, en vivo y con tus propios dispositivos</b>, cómo operan los ataques más comunes y qué hábitos los detienen. Empieza por el video.</p>
+  </header>
+
+  <h2><span class="n">▶</span> Primero, mira esto (2:47)</h2>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/F7pYHN9iC9I" title="Amazing mind reader reveals his gift" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="cap">"Amazing mind reader reveals his 'gift'" — un adivino sorprende a la gente… hasta que revela de dónde sacó todo. Spoiler: de su huella digital. (Puedes activar subtítulos en español con el botón ⚙️ → Subtítulos → Traducir automáticamente.)</p>
+
+  <h2><span class="n">1</span> Laboratorios online (hazlos tú)</h2>
+  <div class="labs">
+    <div class="lab">
+      <span class="tag t-r">LAB 1 · PHISHING POR QR</span>
+      <h3>El "regalo"</h3>
+      <p>Ábrelo desde tu celular o aquí mismo. Mira lo que una página desconocida puede leer de ti sin que toques nada.</p>
+      <a class="btn" href="../" target="_blank" rel="noopener">Abrir Lab 1 →</a>
+    </div>
+    <div class="lab">
+      <span class="tag t-a">LAB 2 · CAPTURAS FALSAS</span>
+      <h3>WhatsApp falso</h3>
+      <p>Fabrica una conversación de "WhatsApp" en 30 segundos. Comprende por qué una captura NUNCA es prueba.</p>
+      <a class="btn" href="../whatsapp/" target="_blank" rel="noopener">Abrir Lab 2 →</a>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span> Cómo hacer cada laboratorio</h2>
+  <div class="card">
+    <b style="color:#ff8a8a">LAB 1 — Phishing por QR</b>
+    <ol class="steps">
+      <li>Toca <b>Abrir Lab 1</b> (o escanea el QR que proyecte el facilitador).</li>
+      <li>Verás una pantalla de "alerta" con un temporizador. <b>No cierres</b>, obsérvala unos segundos.</li>
+      <li>Pulsa <b>"Ver qué pasó"</b>.</li>
+      <li>Lee la sección <b>"Lo que vimos de ti"</b>: son datos reales que tu navegador entregó solo.</li>
+      <li>Revisa los 4 consejos finales. Ese es el objetivo del laboratorio.</li>
+    </ol>
+    <div class="aviso">💡 Pregúntate: ¿qué te hizo (o te habría hecho) escanear/abrir? La urgencia y la curiosidad son el anzuelo.</div>
+  </div>
+  <div class="card">
+    <b style="color:#ffd24a">LAB 2 — Capturas de WhatsApp falsas</b>
+    <ol class="steps">
+      <li>Toca <b>Abrir Lab 2</b>.</li>
+      <li>Escribe el nombre de un contacto (ej. "Banco" o "Gerencia") y arma un chat con el botón <b>Agregar mensaje</b>.</li>
+      <li>Alterna mensajes del "contacto" y tuyos. Pon uno con urgencia (un pago, un bloqueo).</li>
+      <li>Observa lo real que se ve… y la marca de agua <b>SIMULACRO</b>: sin ella, nadie notaría que es falso.</li>
+      <li>Conclusión: ante cualquier pedido por chat (dinero, datos), <b>verifica por otro canal</b>.</li>
+    </ol>
+  </div>
+
+  <h2><span class="n">3</span> Demostraciones del facilitador (en vivo)</h2>
+  <div class="card">
+    <p style="color:var(--muted);font-size:14.5px">Estas se hacen en un entorno de laboratorio y las verás por <b>compartir pantalla</b>. Para reproducirlas tú mismo necesitas una Kali Linux (local o en la nube) y el repositorio del taller:</p>
+    <span class="mono">git clone https://github.com/luisalbertopaezduran-maker/simulacro-cib.git</span>
+    <ol class="steps">
+      <li><b>Robo de credenciales</b> — clonado de un login y captura de la clave (herramienta SET).</li>
+      <li><b>Reconocimiento</b> — cuánta información expone un objetivo (nmap / whatweb).</li>
+      <li><b>Captura de tráfico</b> — una contraseña viajando en texto plano sin HTTPS.</li>
+    </ol>
+    <div class="aviso">Ética: todo se ejecuta contra sistemas propios o de laboratorio autorizados. Nunca contra terceros sin permiso escrito.</div>
+  </div>
+
+  <footer>Taller de concientización · uso educativo · las páginas no guardan tu información personal.</footer>
+</div>
+</body>
+</html>
