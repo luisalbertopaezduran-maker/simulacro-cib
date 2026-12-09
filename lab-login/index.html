@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Portal interno (SIMULACRO)</title>
+<style>
+  :root{--navy:#0B2447;--blue:#1d4ed8;--line:#cbd5e1;--red:#b00020;--ok:#065f46}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,Arial,sans-serif;background:#eef2f7;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+  .box{background:#fff;padding:28px;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.12);width:100%;max-width:360px}
+  .badge{background:#fde8e8;color:var(--red);font-size:12px;font-weight:800;letter-spacing:.3px;padding:7px 10px;border-radius:8px;text-align:center;margin-bottom:16px;border:1px solid #f3c2c2}
+  h1{font-size:20px;margin:0 0 2px;color:var(--navy)}
+  .sub{color:#64748b;font-size:13px;margin-bottom:18px}
+  label{display:block;font-size:13px;color:#475569;margin:12px 0 5px;font-weight:600}
+  input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:15px}
+  button{width:100%;margin-top:20px;padding:12px;border:none;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  button:hover{background:#1742b8}
+  .reveal{display:none;margin-top:4px}
+  .reveal.on{display:block}
+  .alert{background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;padding:14px;border-radius:10px;font-size:13.5px;line-height:1.5}
+  .alert b{color:var(--red)}
+  ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:#334155}
+  li{margin:6px 0}
+  .foot{margin-top:16px;font-size:11.5px;color:#94a3b8;text-align:center}
+  .form.hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="badge">⚠ SIMULACRO DE CONCIENTIZACIÓN — NO ES UN SITIO REAL</div>
+
+  <form class="form" id="form" autocomplete="off" onsubmit="return reveal(event)">
+    <h1>Portal interno</h1>
+    <div class="sub">Acceso de colaboradores</div>
+    <label for="u">Usuario</label>
+    <input id="u" name="usuario" placeholder="nombre.apellido" autocomplete="off">
+    <label for="p">Contraseña</label>
+    <input id="p" name="clave" type="password" placeholder="••••••••" autocomplete="new-password">
+    <button type="submit">Ingresar</button>
+  </form>
+
+  <div class="reveal" id="reveal">
+    <h1 style="color:var(--red)">¡Era un simulacro! ✋</h1>
+    <div class="alert" style="margin-top:12px">
+      Si esta hubiera sido una página real de un atacante, lo que acabas de escribir
+      ya estaría <b>en sus manos</b>. Una página falsa puede verse idéntica a la verdadera.
+      <br><br>
+      <b>Esta página no guardó ni envió tu usuario ni tu contraseña a ningún lado.</b>
+      Todo ocurrió solo en tu navegador.
+    </div>
+    <ul>
+      <li>Lo que delata el fraude es la <b>URL/el dominio</b>, no el diseño.</li>
+      <li>Activa <b>2FA / MFA</b>: aunque roben la clave, no les sirve sola.</li>
+      <li>Desconfía de la <b>urgencia</b> y de ofertas "demasiado buenas".</li>
+      <li>Ante la duda, verifica por el <b>canal oficial</b>, nunca por el enlace recibido.</li>
+    </ul>
+    <div class="foot">Capacitación de ciberseguridad · Sector ANDESCO</div>
+  </div>
+</div>
+
+<script>
+  // Solo revela el mensaje educativo en el navegador.
+  // No hay backend, no se almacena, no se transmite nada.
+  function reveal(e){
+    e.preventDefault();
+    document.getElementById('form').classList.add('hide');
+    var r = document.getElementById('reveal');
+    r.classList.add('on');
+    // Limpia de inmediato lo escrito, por si acaso.
+    document.getElementById('u').value = '';
+    document.getElementById('p').value = '';
+    return false;
+  }
+</script>
+</body>
+</html>
