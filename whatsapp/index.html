@@ -31,7 +31,11 @@
 
   /* ---- Teléfono / vista WhatsApp ---- */
   .phone-wrap{display:flex;flex-direction:column;align-items:center}
-  .phone{width:340px;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid #000;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative}
+  .phone{width:340px;background:var(--panel);border-radius:46px;overflow:hidden;border:12px solid #0b0b0d;box-shadow:0 16px 50px rgba(0,0,0,.6);position:relative}
+  .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:112px;height:30px;background:#000;border-radius:16px;z-index:9}
+  .iosbar{display:flex;justify-content:space-between;align-items:center;padding:13px 26px 7px;background:var(--barra);color:#fff;font-size:13px;font-weight:700}
+  .iosbar .r{font-size:11px;letter-spacing:1px;font-weight:600}
+  .b img{display:block;max-width:190px;width:100%;border-radius:9px;margin-bottom:4px;image-rendering:pixelated}
   .wm{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .wm span{color:rgba(255,255,255,.10);font-size:34px;font-weight:900;transform:rotate(-30deg);letter-spacing:4px;white-space:nowrap}
   .topbar{background:var(--barra);display:flex;align-items:center;gap:10px;padding:10px 12px}
@@ -95,9 +99,12 @@
           </select>
         </div>
       </div>
+      <label>Imagen (opcional · p. ej. el QR)</label>
+      <input id="msgImg" type="file" accept="image/*">
       <button class="add" onclick="agregar()">Agregar mensaje al chat</button>
       <div class="mini">
-        <button onclick="demo()">Cargar ejemplo</button>
+        <button onclick="demo()">Ejemplo banco</button>
+        <button onclick="demoReunion()">Ejemplo reunión + QR</button>
         <button onclick="borrar()">Borrar todo</button>
         <button onclick="quitarUltimo()">Quitar último</button>
       </div>
@@ -107,6 +114,8 @@
     <div class="phone-wrap">
       <div class="phone" id="phone">
         <div class="wm"><span>SIMULACRO · DEMO CSIRT · SIMULACRO</span></div>
+        <div class="island"></div>
+        <div class="iosbar"><span>9:41</span><span class="r">📶 Wi-Fi 🔋</span></div>
         <div class="topbar">
           <span class="back">‹</span>
           <div class="avatar" id="ava">B</div>
@@ -137,16 +146,29 @@ function setLado(l){
 }
 function agregar(){
   var txt=document.getElementById('msg').value.trim();
-  if(!txt) return;
-  mensajes.push({
+  var fileInput=document.getElementById('msgImg');
+  var file=fileInput && fileInput.files ? fileInput.files[0] : null;
+  if(!txt && !file) return;
+  var base={
     lado:lado,
     txt:txt,
     time:document.getElementById('mtime').value || document.getElementById('time').value,
     tick:document.getElementById('tick').value
-  });
-  document.getElementById('msg').value='';
-  render();
-  document.getElementById('chat').scrollTop=999999;
+  };
+  function soltar(){
+    mensajes.push(base);
+    document.getElementById('msg').value='';
+    if(fileInput) fileInput.value='';
+    render();
+    document.getElementById('chat').scrollTop=999999;
+  }
+  if(file){
+    var reader=new FileReader();
+    reader.onload=function(e){ base.img=e.target.result; soltar(); };
+    reader.readAsDataURL(file);
+  } else {
+    soltar();
+  }
 }
 function quitarUltimo(){ mensajes.pop(); render(); }
 function borrar(){ mensajes=[]; render(); }
@@ -168,7 +190,8 @@ function render(){
       if(m.tick==='✓✓azul') tick='<span class="tick">✓✓</span>';
       else tick='<span style="color:#8696a0">'+m.tick+'</span>';
     }
-    html+='<div class="b '+(m.lado==='in'?'in':'out')+'">'+linkify(m.txt)+
+    var cuerpo=(m.img?'<img src="'+m.img+'" alt="QR de la reunión">':'')+(m.txt?linkify(m.txt):'');
+    html+='<div class="b '+(m.lado==='in'?'in':'out')+'">'+cuerpo+
           '<span class="meta">'+esc(m.time||'')+' '+tick+'</span></div>';
   });
   chat.innerHTML=html;
@@ -186,12 +209,28 @@ function demo(){
   ];
   render();
 }
+var QR_REUNION='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnYAAAJ2AQAAAAD6L/JUAAAEMUlEQVR4nO3dTY7jOAyG4Y/tALN0bqQc3T7K3CBeNmCDs5BkUbb7B5iudAK83FTZVXkQbwhJpCxz/cnYvv1RTsLDw8PDw8PDw8PDw8PDw8P7dE+eI95KLmn0qV752m76fjX4M3xmyMz67s+Lh4f3F7ySIDxnjZw8ypXdJM3m7v/aQ8q5p6SZY3r6mOfFw8P7cm8fvwwtsaRw5T7tN8/jl5QTS3LGL3h4eKe4Xd71zcpvyz25bSbN5ttNmh8ujc+XfT88PLzP9a7zi4XfZ9OwLndJ0mLpF/0y7/68eHh4r/PC/Ghff0n7j7X7lxD7/OjwceZHeHh4Z2+zEneVFV3J/vGnkttNiz2OazOSNNcPff33w8PD+zivzo/6aY9Lo8/mm435D6PPVv7FNytX48Vc6d2fFw8P73VeNz+awv0xFI72anWsNOVqUqw0MT/Cw8PrIi6uHBvrFCrSezdMyUTuNSGN9Yr8goeHF+NcP1pMcmm5SxrWxdKkwSXJhnX0+aFcu7YhZ51hXSx5vXr758XDw3ud10YeCn1ysbFOiuOXvmN3LzExP8LDwzvHYf2lzyhrXWMpfwul6NOiDPkFDw/vEHH8Iims2pahSttqtNaNR2NdePF9iYb1Fzw8vFO0/DK2HrqaWLyViqb8S+pGOuw/wsPD+0n0ExypjVG8jl9qdImljWaCQn7Bw8MLcRi/hBczxK1GYx3NpDAjijsJyC94eHjHqPVpG1yaH8odu63ff3xKlovWpQbtUt1G3Zp6v+z74eHhfa63j1+8zo/i5sW1Nc9NXVFp6rrtqB/h4eFdRcstz7B4e1UcOtWu96IS+QUPD+8qDgOX/eZTutoDEItKJUIKIr/g4eGFaPkljENaNan8y1N9G2+/25H1XTw8vKtoeSL273ZbGSWFrQBtUCP1Lb7kFzw8vC7i+ktsrPPQBtN1w3goU0/ZoL8ODw/vIrr902nSdgvLMBp8yaXqxSTl+nTeRm0a1rLTWgpl6nd/Xjw8vNd5x/7dsPCSrg5Wa/OjsM2R9Rc8PLyriOu70/WuosM76rr1Xe/aYMgveHh4IQ51oLUNVdIhlbS3ZXobzdQgv+Dh4Z0iJo8SqduNlM5zp9G92xfA/AgPD+8q/CoU9jDGFZewo/HyNVPkFzw8vBAto+yRjmOU8kbvNb674XJsQ37Bw8Nrsden6wu6tR8F226W06gHXyy5SdL8UHf+EfVpPDy8cxzWX7r6UWysa3Onodt/FE4rYfyCh4f3G97gT831LTB202Jm5QjZw/7p73bPR8i+9Pvh4eF9gHc+/0iSfDMpTbV/t3vp1H7wUTkUqX/D1Ls/Lx4e3l/xxtDV0m1slOr59qXxJa79bpxvj4eH94P4Wf3Ir95RF09Dmg7bC1h/wcPDa3F6ge7/i+3dnxcPDw8PDw8PDw8PDw8PDw/v1d5/SMchx3d2WE8AAAAASUVORK5CYII=';
+function demoReunion(){
+  document.getElementById('peerName').value='Coordinación';
+  document.getElementById('peerStatus').value='en línea';
+  mensajes=[
+    {lado:'in',txt:'Hola 👋 ¿tienes un minuto?',time:'9:38',tick:''},
+    {lado:'out',txt:'Sí, dime',time:'9:39',tick:'✓✓azul'},
+    {lado:'in',txt:'Te sumo a una reunión de coordinación a las 10:00. Es un tema reservado.',time:'9:39',tick:''},
+    {lado:'in',txt:'Por favor entra solo tú y no lo reenvíes.',time:'9:40',tick:''},
+    {lado:'out',txt:'Ok, ¿por dónde entro?',time:'9:40',tick:'✓✓azul'},
+    {lado:'in',txt:'Únete con video escaneando este código 👇',time:'9:41',tick:''},
+    {lado:'in',txt:'',img:QR_REUNION,time:'9:41',tick:''},
+    {lado:'out',txt:'Listo, ya entro ✅',time:'9:42',tick:'✓✓azul'}
+  ];
+  render();
+}
 function capturar(){
   alert('Para capturar la pantalla del "teléfono":\n\n• Linux: Shift+PrtSc y selecciona el área del teléfono.\n• O usa la herramienta Captura de Kali (flameshot/spectacle).\n\nRecuerda: la marca de agua SIMULACRO sale en la imagen a propósito.');
 }
 function imprimir(){ window.print(); }
 
-demo();
+demoReunion();
 </script>
 </body>
 </html>
