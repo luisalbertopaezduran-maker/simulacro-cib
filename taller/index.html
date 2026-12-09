@@ -23,7 +23,7 @@
   @media(max-width:640px){.labs{grid-template-columns:1fr}}
   .lab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
   .lab .tag{font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:5px;align-self:flex-start;margin-bottom:10px}
-  .t-r{background:#3a1114;color:#ff8a8a}.t-a{background:#3a2d00;color:#ffd24a}
+  .t-r{background:#3a1114;color:#ff8a8a}.t-a{background:#3a2d00;color:#ffd24a}.t-b{background:#0e2440;color:#8fb0ff}
   .lab h3{font-size:17px;margin-bottom:6px}
   .lab p{color:var(--muted);font-size:14px;flex:1}
   .btn{margin-top:14px;display:inline-block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
@@ -71,6 +71,12 @@
       <p>Fabrica una conversación de "WhatsApp" en 30 segundos. Comprende por qué una captura NUNCA es prueba.</p>
       <a class="btn" href="../whatsapp/" target="_blank" rel="noopener">Abrir Lab 2 →</a>
     </div>
+    <div class="lab">
+      <span class="tag t-b">LAB 3 · REUNIÓN FALSA</span>
+      <h3>El link de "videollamada"</h3>
+      <p>Llega por chat una invitación a una reunión. Al "unirte" te pide la cámara. Vive el momento… y la revelación.</p>
+      <a class="btn" href="../reunion-simulacro/" target="_blank" rel="noopener">Abrir Lab 3 →</a>
+    </div>
   </div>
 
   <h2><span class="n">2</span> Cómo hacer cada laboratorio</h2>
@@ -94,6 +100,17 @@
       <li>Observa lo real que se ve… y la marca de agua <b>SIMULACRO</b>: sin ella, nadie notaría que es falso.</li>
       <li>Conclusión: ante cualquier pedido por chat (dinero, datos), <b>verifica por otro canal</b>.</li>
     </ol>
+  </div>
+  <div class="card">
+    <b style="color:#8fb0ff">LAB 3 — El link de "videollamada"</b>
+    <ol class="steps">
+      <li>Toca <b>Abrir Lab 3</b> (o escanea el QR del facilitador). Simula una invitación a reunión llegada por chat.</li>
+      <li>Fíjate en la dirección del enlace: <code>reunion-video-corp.online</code> <b>no</b> es el dominio de tu organización.</li>
+      <li>Pulsa <b>"Unirse con video"</b>. Tu navegador pedirá permiso de cámara: ese aviso es real.</li>
+      <li>Decide: si aceptas, verás qué habría capturado un atacante; si rechazas, te felicitará. En ambos casos aparece la revelación.</li>
+      <li>Lee las 3 lecciones: desconfía del link, revisa el dominio, cuidado con los permisos.</li>
+    </ol>
+    <div class="aviso">🔒 Tu imagen <b>nunca se guarda ni se envía</b>: se queda solo en tu navegador y la cámara se apaga al revelar. Es un ejercicio.</div>
   </div>
 
   <h2><span class="n">3</span> Demostraciones del facilitador (en vivo)</h2>
