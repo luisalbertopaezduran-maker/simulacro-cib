@@ -9,14 +9,11 @@
 (function (w) {
   var KEY = 'cib_stats_v1';
   var EVENTS = {
-    qr_visita:        'Lab 1 · QR — abrió la página',
-    qr_cayo:          'Lab 1 · QR — llegó a la revelación',
-    login_visita:     'Login — abrió la página',
-    login_cayo:       'Login — envió el formulario',
-    whatsapp_visita:  'WhatsApp — abrió el generador',
-    reunion_visita:   'Reunión — abrió la invitación',
-    reunion_cayo:     'Reunión — aceptó la cámara',
-    reunion_evito:    'Reunión — rechazó la cámara (bien)'
+    qr_visita:        'Ejercicio 1 · QR — abrió la página',
+    qr_cayo:          'Ejercicio 1 · QR — llegó a la revelación',
+    reunion_visita:   'Ejercicio 2 · Reunión — abrió la invitación',
+    reunion_cayo:     'Ejercicio 2 · Reunión — aceptó la cámara',
+    reunion_evito:    'Ejercicio 2 · Reunión — rechazó la cámara (bien)'
   };
 
   function load() {
@@ -39,10 +36,9 @@
   // Totales derivados (anónimos): "cayeron" = acciones de riesgo.
   function resumen() {
     var s = load();
-    var cayo = (s.qr_cayo || 0) + (s.login_cayo || 0) + (s.reunion_cayo || 0);
+    var cayo = (s.qr_cayo || 0) + (s.reunion_cayo || 0);
     var evito = (s.reunion_evito || 0);
-    var visitas = (s.qr_visita || 0) + (s.login_visita || 0) +
-                  (s.whatsapp_visita || 0) + (s.reunion_visita || 0);
+    var visitas = (s.qr_visita || 0) + (s.reunion_visita || 0);
     return { datos: s, eventos: EVENTS, cayo: cayo, evito: evito, visitas: visitas };
   }
 

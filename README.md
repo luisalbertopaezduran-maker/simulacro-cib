@@ -6,12 +6,10 @@ Material didáctico para una capacitación de concientización en ciberseguridad
 (evento online, ~45 min). Reúne varios "labs" que **demuestran** cómo operan los
 ataques más comunes y qué hábitos los detienen.
 
-## Portal
-- Portal del taller (enlace que se reparte): `taller/`
-- Lab 1 · Phishing por QR: `/` (index)
-- Lab 2 · WhatsApp falso: `whatsapp/`
-- Lab 3 · Reunión falsa con cámara: `reunion-simulacro/`
-- Login de concientización: `lab-login/`
+## Contenido publicado
+- Portal (enlace que se reparte): `taller/`
+- Ejercicio 1 · Phishing por QR: `/` (index)
+- Ejercicio 2 · Reunión falsa con cámara: `reunion-simulacro/`
 - Panel de estadísticas (facilitador): `estadisticas/`
 
 ## Privacidad y alcance
