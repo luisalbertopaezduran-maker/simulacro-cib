@@ -10,7 +10,9 @@ ataques más comunes y qué hábitos los detienen.
 - Portal (enlace que se reparte): `taller/`
 - Ejercicio 1 · Phishing por QR: `/` (index)
 - Ejercicio 2 · Reunión falsa con cámara: `reunion-simulacro/`
-- Panel de estadísticas (facilitador): `estadisticas/`
+
+El panel de estadísticas del facilitador **no se publica**; se usa solo en local
+(fuera de este repositorio).
 
 ## Privacidad y alcance
 Todas las páginas son **estáticas** y se ejecutan solo en el navegador de la persona.
