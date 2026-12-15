@@ -8,8 +8,11 @@ ataques más comunes y qué hábitos los detienen.
 
 ## Contenido publicado
 - Portal (enlace que se reparte): `taller/`
-- Ejercicio 1 · Phishing por QR: `/` (index)
-- Ejercicio 2 · Reunión falsa con cámara: `reunion-simulacro/`
+- Ejercicio 1 · Phishing por QR: `ej1-b947290102/`
+- Ejercicio 2 · Reunión falsa con cámara: `ej2-786ddc128c/`
+
+Las rutas de los ejercicios usan identificadores no adivinables y pueden rotarse
+cuando se quiera invalidar enlaces antiguos. Se acceden desde el portal `taller/`.
 
 El panel de estadísticas del facilitador **no se publica**; se usa solo en local
 (fuera de este repositorio).
