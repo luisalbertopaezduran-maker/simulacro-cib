@@ -60,11 +60,14 @@
   </div>
 </div>
 
+<script src="../assets/stats.js"></script>
 <script>
+  if(window.CIBStats) CIBStats.mark('login_visita');
   // Solo revela el mensaje educativo en el navegador.
   // No hay backend, no se almacena, no se transmite nada.
   function reveal(e){
     e.preventDefault();
+    if(window.CIBStats) CIBStats.mark('login_cayo');
     document.getElementById('form').classList.add('hide');
     var r = document.getElementById('reveal');
     r.classList.add('on');

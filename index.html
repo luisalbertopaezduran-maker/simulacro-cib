@@ -113,7 +113,9 @@
   </div>
 </div>
 
+<script src="assets/stats.js"></script>
 <script>
+if(window.CIBStats) CIBStats.mark('qr_visita');
 /* ---------- FASE 1: animación de "hackeo" ---------- */
 var started = Date.now();
 function tick(){
@@ -150,6 +152,7 @@ addLine();
 
 /* ---------- FASE 2: revelación ---------- */
 function revelar(){
+  if(window.CIBStats) CIBStats.mark('qr_cayo');
   document.getElementById('fase-susto').style.display='none';
   document.getElementById('fase-real').style.display='block';
   window.scrollTo(0,0);

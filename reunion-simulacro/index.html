@@ -139,7 +139,9 @@
   </div>
 </section>
 
+<script src="../assets/stats.js"></script>
 <script>
+if(window.CIBStats) CIBStats.mark('reunion_visita');
 (function(){
   var btn = document.getElementById('btnJoin');
   var live = document.getElementById('live');
@@ -157,8 +159,8 @@
     live.style.display = 'none';
     faseJoin.style.display = 'none';
     faseReal.style.display = 'block';
-    if(acepto){ casoAcepto.style.display = 'block'; }
-    else { casoNego.style.display = 'block'; }
+    if(acepto){ casoAcepto.style.display = 'block'; if(window.CIBStats) CIBStats.mark('reunion_cayo'); }
+    else { casoNego.style.display = 'block'; if(window.CIBStats) CIBStats.mark('reunion_evito'); }
     window.scrollTo(0,0);
   }
 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadísticas del simulacro — CSIRT Defensa</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0b1b2b; --card:#10263d; --ink:#eaf2fb; --muted:#9db4cc;
+    --line:#1e3a57; --accent:#2f80ed; --red:#ff5a5a; --green:#2fbf71;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:linear-gradient(160deg,#081522,#0b1b2b);color:var(--ink);padding:24px;min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);
+    letter-spacing:.3px;margin-bottom:6px}
+  .brand b{color:var(--ink)}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .note{background:#0f3d2e;border:1px solid #1d6b4f;color:#cdebdd;border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-bottom:18px;line-height:1.5}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .kpi .v{font-size:30px;font-weight:800;line-height:1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:6px}
+  .kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 16px;border:1px solid var(--line);
+    background:var(--accent);color:#fff;font-weight:600}
+  button.ghost{background:transparent;color:var(--ink)}
+  button.danger{background:transparent;color:var(--red);border-color:#5a2020}
+  .foot{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+  a{color:#7fb2ff}
+  .meta{color:var(--muted);font-size:12px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">🛡️ <b>CSIRT Defensa</b> · Ministerio de Defensa Nacional</div>
+  <h1>Estadísticas del simulacro</h1>
+  <div class="sub">Capacitación de concientización en ciberseguridad · panel del facilitador</div>
+
+  <div class="note">
+    <b>Medición anónima y local.</b> Estas cifras se cuentan <b>solo en este navegador</b>
+    (almacenamiento local del dispositivo). <b>No</b> se registran nombres, correos,
+    usuarios, contraseñas ni ningún dato escrito, y nada se envía a un servidor.
+    Sirven para demostrar en vivo cuántas interacciones de riesgo ocurren.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="k-visitas">0</div><div class="l">Aperturas de labs</div></div>
+    <div class="kpi red"><div class="v" id="k-cayo">0</div><div class="l">Acciones de riesgo ("cayeron")</div></div>
+    <div class="kpi green"><div class="v" id="k-evito">0</div><div class="l">Rechazos correctos</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Evento</th><th style="text-align:right">Conteo</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+  <div class="meta" id="rango"></div>
+
+  <div class="bar">
+    <button onclick="exportarCSV()">⬇ Exportar CSV</button>
+    <button class="ghost" onclick="exportarJSON()">⬇ Exportar JSON</button>
+    <button class="danger" onclick="reiniciar()">↺ Reiniciar contador (este equipo)</button>
+  </div>
+
+  <div class="foot">
+    Documento interno del ejercicio. Para medir tasas reales por persona (quién hizo clic / quién
+    envió credenciales) se requiere infraestructura controlada y autorizada (p. ej. GoPhish o
+    Microsoft Attack Simulation Training) sobre empleados en alcance, no este sitio público.
+    <br><a href="../taller/">← Volver al portal del taller</a>
+  </div>
+</div>
+
+<script src="../assets/stats.js"></script>
+<script>
+function pintar(){
+  var r = CIBStats.resumen();
+  document.getElementById('k-visitas').textContent = r.visitas;
+  document.getElementById('k-cayo').textContent = r.cayo;
+  document.getElementById('k-evito').textContent = r.evito;
+  var tb = document.getElementById('filas'); tb.innerHTML='';
+  Object.keys(r.eventos).forEach(function(k){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.eventos[k]+'</td><td class="num">'+(r.datos[k]||0)+'</td>';
+    tb.appendChild(tr);
+  });
+  var rango = document.getElementById('rango');
+  if(r.datos.primera){
+    rango.textContent = 'Primer evento: '+new Date(r.datos.primera).toLocaleString('es-CO')+
+      ' · Último: '+new Date(r.datos.ultima).toLocaleString('es-CO');
+  } else { rango.textContent = 'Aún no se ha registrado ningún evento en este dispositivo.'; }
+}
+
+function filas(){
+  var r = CIBStats.resumen(), out=[];
+  Object.keys(r.eventos).forEach(function(k){ out.push([k, r.eventos[k], r.datos[k]||0]); });
+  return { r:r, rows:out };
+}
+
+function descargar(nombre, contenido, tipo){
+  var blob=new Blob([contenido],{type:tipo});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=nombre;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },100);
+}
+
+function exportarCSV(){
+  var f=filas(), r=f.r;
+  var L=['clave;evento;conteo'];
+  f.rows.forEach(function(x){ L.push(x[0]+';"'+x[1].replace(/"/g,'""')+'";'+x[2]); });
+  L.push('');
+  L.push('total_aperturas;Aperturas de labs;'+r.visitas);
+  L.push('total_cayeron;Acciones de riesgo;'+r.cayo);
+  L.push('total_rechazos;Rechazos correctos;'+r.evito);
+  var fecha=new Date().toISOString().slice(0,10);
+  descargar('estadisticas-simulacro-'+fecha+'.csv','﻿'+L.join('\r\n'),'text/csv;charset=utf-8');
+}
+
+function exportarJSON(){
+  var r=CIBStats.resumen();
+  var payload={
+    fuente:'CSIRT Defensa - simulacro de concientización (medición anónima local)',
+    generado:new Date().toISOString(),
+    totales:{aperturas:r.visitas, cayeron:r.cayo, rechazos:r.evito},
+    eventos:r.datos
+  };
+  var fecha=new Date().toISOString().slice(0,10);
+  descargar('estadisticas-simulacro-'+fecha+'.json',JSON.stringify(payload,null,2),'application/json');
+}
+
+function reiniciar(){
+  CIBStats.reset(); pintar();
+}
+pintar();
+</script>
+</body>
+</html>
